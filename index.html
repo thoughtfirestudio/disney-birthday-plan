@@ -484,6 +484,17 @@ tbody tr:hover {
   margin-bottom: 0;
 }
 
+/* Headings only carry a bottom margin, so without a top margin each
+   section collides with the block above it. Give prose headings room,
+   but let the first child opt out (handled above). */
+.artifact-prose > h2,
+.artifact-prose > h3,
+.artifact-prose > h4,
+.artifact-prose > h5,
+.artifact-prose > h6 {
+  margin-top: var(--artifact-space-40);
+}
+
 .artifact-stack {
   display: flex;
   flex-direction: column;
@@ -804,7 +815,7 @@ tbody tr:hover {
   --callout-surface: var(--artifact-color-surface);
   --callout-border: var(--artifact-color-divider);
   --callout-accent: var(--artifact-color-control-border);
-  padding: var(--artifact-space-16);
+  padding: var(--artifact-space-20);
   border: 1px solid var(--callout-border);
   border-left: 3px solid var(--callout-accent);
   border-radius: var(--artifact-radius-md);
@@ -813,11 +824,20 @@ tbody tr:hover {
 }
 
 .artifact-callout__title {
-  margin: 0 0 0.25em;
+  margin: 0 0 0.4em;
   color: var(--callout-accent);
   font-size: var(--artifact-text-sm);
   font-weight: var(--artifact-weight-semibold);
 }
+
+/* Callouts are block components dropped into prose. Bare callouts have no
+   margin, so stacked callouts touch and sections feel cramped. Give them a
+   gap and let the first/last child sit flush. */
+.artifact-prose > .artifact-callout {
+  margin-block: var(--artifact-space-20);
+}
+.artifact-prose > .artifact-callout:first-child { margin-top: 0; }
+.artifact-prose > .artifact-callout:last-child { margin-bottom: 0; }
 
 .artifact-callout--info {
   --callout-surface: var(--artifact-color-info-surface);
@@ -1157,16 +1177,16 @@ tbody tr:hover {
   }
   .checklist {
     display: grid;
-    gap: var(--artifact-space-12);
-    margin: var(--artifact-space-16) 0 0;
+    gap: var(--artifact-space-16);
+    margin: var(--artifact-space-20) 0 0;
     padding: 0;
     list-style: none;
   }
   .checklist li {
     display: flex;
-    gap: var(--artifact-space-12);
+    gap: var(--artifact-space-16);
     align-items: flex-start;
-    padding: var(--artifact-space-12) var(--artifact-space-16);
+    padding: var(--artifact-space-16);
     border: var(--artifact-border-width) solid var(--artifact-color-divider);
     border-radius: var(--artifact-radius-md);
     background: var(--artifact-color-surface);
@@ -1183,7 +1203,7 @@ tbody tr:hover {
     font-size: var(--artifact-text-xs);
     font-weight: var(--artifact-weight-bold);
   }
-  .checklist p { margin: 0; font-size: var(--artifact-text-sm); }
+  .checklist p { margin: 0; font-size: var(--artifact-text-sm); line-height: var(--artifact-leading-relaxed); }
   .checklist .q { font-weight: var(--artifact-weight-semibold); }
   .footnote { color: var(--artifact-color-text-muted); font-size: var(--artifact-text-xs); }
 </style>
