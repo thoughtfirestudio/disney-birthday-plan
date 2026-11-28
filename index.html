@@ -1100,80 +1100,81 @@ tbody tr:hover {
 
 </style>
 <style>
-  .plan-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: var(--artifact-gap-section);
-    margin-block: var(--artifact-space-24);
+  /* One plan, one page: a hero line, a full-width brief, then the detail.
+     No comparison grid, so nothing is sized for a card that isn't there. */
+  .page-head {
+    padding-block: var(--artifact-space-32) var(--artifact-space-20);
   }
-  .plan-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--artifact-space-16);
-    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+  .page-head h1 {
+    max-width: 18ch;
+  }
+  .brief {
+    border: var(--artifact-border-width) solid var(--artifact-color-primary);
     border-radius: var(--artifact-radius-lg);
     background: var(--artifact-color-surface);
     padding: var(--artifact-panel-padding);
-    transition: border-color var(--artifact-duration-fast) var(--artifact-ease-standard),
-                box-shadow var(--artifact-duration-fast) var(--artifact-ease-standard);
-  }
-  .plan-card[data-picked="true"] {
-    border-color: var(--artifact-color-primary);
     box-shadow: var(--artifact-shadow-2);
+    margin-block: var(--artifact-space-8) var(--artifact-space-32);
   }
-  .plan-card__head {
+  .brief__head {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    align-items: center;
     gap: var(--artifact-space-12);
+    flex-wrap: wrap;
   }
-  .plan-card__title {
-    margin: 0;
-    font-size: var(--artifact-text-xl);
-    line-height: var(--artifact-leading-tight);
-  }
-  .plan-card__sub {
+  .brief__when {
     margin: 0;
     color: var(--artifact-color-text-muted);
     font-size: var(--artifact-text-sm);
   }
-  .plan-list {
+  /* Stat strip: four cells on desktop, two-up on a phone, never a lonely column. */
+  .stat-grid {
     display: grid;
-    gap: var(--artifact-space-12);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: var(--artifact-space-8);
+    margin-block: var(--artifact-space-16);
   }
-  .plan-list > div {
-    display: grid;
-    gap: 2px;
-    font-size: var(--artifact-text-sm);
+  .stat {
+    padding: var(--artifact-space-12) var(--artifact-space-16);
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    border-radius: var(--artifact-radius-md);
+    background: var(--artifact-color-control);
   }
-  .plan-list dt {
+  .stat__label {
+    display: block;
     color: var(--artifact-color-text-muted);
     font-size: var(--artifact-text-xs);
     font-weight: var(--artifact-weight-semibold);
     letter-spacing: var(--artifact-tracking-wide);
     text-transform: uppercase;
   }
-  .plan-list dd {
+  .stat__value {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--artifact-text-sm);
+    font-weight: var(--artifact-weight-medium);
+  }
+  .brief__note {
     margin: 0;
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-sm);
   }
-  .plan-card__foot {
-    margin-top: auto;
-    padding-top: var(--artifact-space-12);
-    border-top: var(--artifact-border-width) solid var(--artifact-color-divider);
+  .dayof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--artifact-space-16);
   }
-  .pick-note {
-    display: flex;
-    align-items: center;
-    gap: var(--artifact-space-12);
-    flex-wrap: wrap;
-    padding: var(--artifact-space-16);
-    border: var(--artifact-border-width) solid var(--artifact-color-info-border);
-    border-radius: var(--artifact-radius-md);
-    background: var(--artifact-color-info-surface);
-    margin-block: var(--artifact-space-24);
+  /* Day-of sits at container width like the brief — not inside the narrow
+     prose measure, which would strand it in the middle of the page. */
+  .dayof-section {
+    margin-block: var(--artifact-space-32) var(--artifact-space-32);
+  }
+  .dayof-section h2 {
+    margin-top: 0;
+    font-size: var(--artifact-text-lg);
+  }
+  .dayof-section .footnote {
+    margin-top: var(--artifact-space-12);
   }
   .checklist {
     display: grid;
@@ -1261,9 +1262,11 @@ tbody tr:hover {
     font-size: var(--artifact-text-xs);
     text-align: center;
   }
-  /* One confirmed plan now, so keep the card from stretching across the page. */
-  .plan-grid {
-    grid-template-columns: minmax(0, 560px);
+  /* Two columns of rides on desktop keeps the list from stranding whitespace;
+     DOM order still reads left-to-right, so 1,2 / 3,4 is the actual sequence. */
+  .ride-list--wide {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    column-gap: var(--artifact-gap-section);
   }
   .riders-section {
     margin-block: var(--artifact-space-24);
@@ -1311,30 +1314,25 @@ tbody tr:hover {
 </head>
 <body>
 <div class="artifact-container">
-  <header class="artifact-prose">
-    <p class="artifact-eyebrow">Disneyland · Dec 4, 2026 · Birthday Planning</p>
-    <h1>Happy early birthday to your son! 🎉</h1>
-    <p class="artifact-lede">Plan locked to <strong>Option 1 — Early Start</strong>: 8:00 AM rope drop, no Multi Pass. Tickets and parking are bought. Everything else is below — five minutes of reading, then you're done.</p>
+  <header class="page-head">
+    <p class="artifact-eyebrow">Disneyland · Friday, December 4, 2026</p>
+    <h1>Early start. Gates at 8:00.</h1>
+    <p class="artifact-lede">Tickets and parking are bought. Rope drop, no Multi Pass, one Single Pass for Radiator Springs Racers.</p>
   </header>
 
-  <div class="plan-grid">
-    <section class="plan-card" data-plan="early" data-picked="true">
-      <div class="plan-card__head">
-        <div>
-          <h2 class="plan-card__title">Option 1 — Early Start</h2>
-          <p class="plan-card__sub">Dec 4, 2026 · 8:00 AM rope drop</p>
-        </div>
-        <span class="artifact-badge artifact-badge--success">Confirmed</span>
-      </div>
-
-      <dl class="plan-list">
-        <div><dt>Tickets</dt><dd>5 Park Hopper + parking — bought Nov 28</dd></div>
-        <div><dt>Passes</dt><dd>Single Pass only — Radiator Springs Racers (buy day-of)</dd></div>
-        <div><dt>Why this one</dt><dd>Storybook Land is a walk-on at rope drop, and no Multi Pass is needed</dd></div>
-        <div><dt>Watch out</dt><dd>You have to be at the gate, ready, at 8:00</dd></div>
-      </dl>
-    </section>
-  </div>
+  <section class="brief">
+    <div class="brief__head">
+      <span class="artifact-badge artifact-badge--success">Confirmed</span>
+      <p class="brief__when">5 Park Hopper + parking paid · Nov 28</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><span class="stat__label">Party</span><span class="stat__value">5 · 3 kids, 2 adults</span></div>
+      <div class="stat"><span class="stat__label">Arrival</span><span class="stat__value">8:00 AM rope drop</span></div>
+      <div class="stat"><span class="stat__label">Lightning Lane</span><span class="stat__value">Single Pass only</span></div>
+      <div class="stat"><span class="stat__label">Multi Pass</span><span class="stat__value">Skipped</span></div>
+    </div>
+    <p class="brief__note">Storybook Land is a walk-on at rope drop — that's what makes this day work without Multi Pass. The only hard rule is being at the gate, ready, by 8:00.</p>
+  </section>
 
   <section class="riders-section">
     <h2 class="riders-title">Who can ride what</h2>
@@ -1361,9 +1359,9 @@ tbody tr:hover {
 
   <section class="ride-grid">
     <div class="ride-col">
-      <h3>The plan — Option 1 · ride order</h3>
-      <p class="ride-sub">Rope drop 8:00 AM · Single Pass for RSR</p>
-      <ol class="ride-list">
+      <h3>Ride order</h3>
+      <p class="ride-sub">Morning in Disneyland, then hop to DCA · everyone unless noted</p>
+      <ol class="ride-list ride-list--wide">
         <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · walk-on at rope drop · everyone</span></span></li>
         <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland · everyone</span></span></li>
         <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown · everyone</span></span></li>
@@ -1375,22 +1373,24 @@ tbody tr:hover {
       </ol>
     </div>
   </section>
-  <p class="ride-note">Morning in Disneyland, then a hop to DCA for Radiator Springs Racers and Guardians. Can't make 8:00? Arrive 9:30 and start in Toontown instead.</p>
+  <p class="ride-note">Can't make 8:00? Arrive 9:30 and start in Toontown instead — expect a longer Storybook Land line.</p>
 
-  <main class="artifact-prose">
+  <section class="dayof-section">
     <h2>Day-of</h2>
-    <div class="artifact-callout artifact-callout--info">
-      <p class="artifact-callout__title">Buy the Single Pass</p>
-      <p>In the Disneyland app, buy Lightning Lane Single Pass for Radiator Springs Racers for Zepha and Ezra only. Zion (36") is under the 40" minimum and stays with whoever has him on Rider Switch.</p>
-    </div>
+    <div class="dayof-grid">
+      <div class="artifact-callout artifact-callout--info">
+        <p class="artifact-callout__title">Buy the Single Pass</p>
+        <p>In the Disneyland app, buy Lightning Lane Single Pass for Radiator Springs Racers for Zepha and Ezra only. Zion (36") is under the 40" minimum and stays with whoever has him on Rider Switch.</p>
+      </div>
 
-    <div class="artifact-callout artifact-callout--info">
-      <p class="artifact-callout__title">Free Birthday Button — City Hall</p>
-      <p>Grab it at City Hall on the way in, right after rope drop. Ask a cast member at the gate if you'd rather not walk back.</p>
+      <div class="artifact-callout artifact-callout--info">
+        <p class="artifact-callout__title">Free Birthday Button — City Hall</p>
+        <p>Grab it at City Hall on the way in, right after rope drop. Ask a cast member at the gate if you'd rather not walk back.</p>
+      </div>
     </div>
 
     <p class="footnote">Next: tell me if Ezra is skipping Guardians, and I'll turn this into a minute-by-minute itinerary.</p>
-  </main>
+  </section>
 </div>
 </body>
 </html>
