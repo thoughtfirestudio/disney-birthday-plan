@@ -1102,7 +1102,7 @@ tbody tr:hover {
 <style>
   .plan-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: var(--artifact-gap-section);
     margin-block: var(--artifact-space-24);
   }
@@ -1208,7 +1208,7 @@ tbody tr:hover {
   .footnote { color: var(--artifact-color-text-muted); font-size: var(--artifact-text-xs); }
   .ride-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: var(--artifact-gap-section);
     margin-block: var(--artifact-space-8) var(--artifact-space-24);
   }
@@ -1261,36 +1261,126 @@ tbody tr:hover {
     font-size: var(--artifact-text-xs);
     text-align: center;
   }
+  /* Locked-plan confirmation line stands where the picker buttons used to be. */
+  .plan-confirmed {
+    display: flex;
+    align-items: center;
+    gap: var(--artifact-space-8);
+    flex-wrap: wrap;
+    margin: 0;
+    font-size: var(--artifact-text-sm);
+    font-weight: var(--artifact-weight-semibold);
+  }
+  .checklist li.done {
+    border-color: var(--artifact-color-positive);
+    background: var(--artifact-color-success-surface, var(--artifact-color-surface));
+  }
+  .checklist li.done .num {
+    background: var(--artifact-color-positive);
+  }
+  .checklist li.done .q {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    color: var(--artifact-color-text-muted);
+  }
+  .riders-section {
+    margin-block: var(--artifact-space-24);
+  }
+  .riders-title {
+    margin: 0 0 var(--artifact-space-4);
+    font-size: var(--artifact-text-lg);
+  }
+  .riders-section .ride-sub {
+    margin: 0 0 var(--artifact-space-12);
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-sm);
+  }
+  /* Kid cards beat a 4-column table on a phone — no squeeze, no sideways scroll. */
+  .kid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: var(--artifact-space-12);
+    margin-bottom: var(--artifact-space-12);
+  }
+  .kid {
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    border-radius: var(--artifact-radius-md);
+    background: var(--artifact-color-surface);
+    padding: var(--artifact-space-16);
+  }
+  .kid-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--artifact-space-8);
+    margin: 0 0 var(--artifact-space-4);
+    font-size: var(--artifact-text-sm);
+  }
+  .kid-head span {
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-xs);
+  }
+  .kid-rides {
+    margin: 0;
+    font-size: var(--artifact-text-sm);
+    line-height: var(--artifact-leading-relaxed);
+  }
+  /* Option 3 lives behind a disclosure so the confirmed plan owns the page. */
+  .fallback {
+    margin-block: var(--artifact-space-16) var(--artifact-space-24);
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    border-radius: var(--artifact-radius-lg);
+    background: var(--artifact-color-surface);
+    padding: var(--artifact-space-16);
+  }
+  .fallback > summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-sm);
+    font-weight: var(--artifact-weight-semibold);
+  }
+  .fallback[open] > summary {
+    margin-bottom: var(--artifact-space-12);
+  }
+  .fallback .ride-col {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
 </style>
 </head>
 <body>
 <div class="artifact-container">
   <header class="artifact-prose">
-    <p class="artifact-eyebrow">Disneyland · Birthday Planning</p>
+    <p class="artifact-eyebrow">Disneyland · Dec 4, 2026 · Birthday Planning</p>
     <h1>Happy early birthday to your son! 🎉</h1>
-    <p class="artifact-lede">Two clean ways to run the day. Pick the one that matches how your 3-, 5-, and 7-year-old actually wake up — then we turn it into a minute-by-minute plan.</p>
+    <p class="artifact-lede">Plan locked to <strong>Option 1 — Early Start</strong>: 8:00 AM rope drop, no Multi Pass. <strong>Tickets and parking are bought</strong> (Nov 28). With Zepha at ~50", Ezra at 42", and Zion at ~36", everyone gets a morning slot — Zepha takes Indiana Jones, and the two big DCA rides are Zepha + Ezra with Rider Switch.</p>
   </header>
 
   <div class="plan-grid">
-    <section class="plan-card" data-plan="early" data-picked="false">
+    <section class="plan-card" data-plan="early" data-picked="true">
       <div class="plan-card__head">
         <div>
           <h2 class="plan-card__title">Option 1 — Early Start</h2>
           <p class="plan-card__sub">8:00 AM rope drop</p>
         </div>
-        <span class="artifact-badge artifact-badge--success">Simpler &amp; cheaper</span>
+        <span class="artifact-badge artifact-badge--success">Confirmed</span>
       </div>
 
       <dl class="plan-list">
+        <div><dt>Date</dt><dd>Dec 4, 2026</dd></div>
         <div><dt>Arrival</dt><dd>8:00 AM rope drop</dd></div>
+        <div><dt>Tickets</dt><dd>5 Park Hopper + parking — bought Nov 28</dd></div>
         <div><dt>Passes</dt><dd>Single Pass only — Radiator Springs Racers (buy day-of)</dd></div>
-        <div><dt>Best for</dt><dd>Kids who wake early and can handle a full rope-drop day</dd></div>
         <div><dt>Big advantage</dt><dd>No Multi Pass needed; Storybook Land line is easier early</dd></div>
         <div><dt>Watch out</dt><dd>You must be at the gate, ready to go, at 8:00</dd></div>
       </dl>
 
       <div class="plan-card__foot">
-        <button class="artifact-btn artifact-btn--primary artifact-btn--block" type="button" data-pick="early">Choose Option 1</button>
+        <p class="plan-confirmed"><span class="artifact-badge artifact-badge--primary">Your pick</span> Locked in for Dec 4.</p>
       </div>
     </section>
 
@@ -1300,135 +1390,129 @@ tbody tr:hover {
           <h2 class="plan-card__title">Option 3 — Relaxed Morning</h2>
           <p class="plan-card__sub">9:30 AM arrival</p>
         </div>
-        <span class="artifact-badge artifact-badge--warning">Slower &amp; smoother</span>
+        <span class="artifact-badge artifact-badge--warning">Fallback</span>
       </div>
 
       <dl class="plan-list">
         <div><dt>Arrival</dt><dd>9:30 AM</dd></div>
         <div><dt>Passes</dt><dd>Single Pass only — Radiator Springs Racers (buy day-of)</dd></div>
-        <div><dt>Best for</dt><dd>Kids who need a slower morning and a less rushed start</dd></div>
+        <div><dt>When to switch</dt><dd>Only if the kids can't be at the gate by 8:00</dd></div>
         <div><dt>Big advantage</dt><dd>Less rushing; Toontown while waiting for Runaway Railway</dd></div>
         <div><dt>Watch out</dt><dd>Storybook Land may be a 25–35 min midday standby wait</dd></div>
       </dl>
 
       <div class="plan-card__foot">
-        <button class="artifact-btn artifact-btn--block" type="button" data-pick="relaxed">Choose Option 3</button>
+        <p class="footnote">Not the plan — kept as the fallback if the morning falls apart.</p>
       </div>
     </section>
   </div>
 
+  <section class="riders-section">
+    <h2 class="riders-title">Who can ride what</h2>
+    <p class="ride-sub">Heights as of this week. Disney measures at the gate on the day — a child has to clear the bar, not match it.</p>
+    <div class="kid-grid">
+      <div class="kid">
+        <p class="kid-head"><strong>Zepha</strong><span>7 · ~50"</span></p>
+        <p class="kid-rides">All three: Indiana Jones (46"), Radiator Springs Racers (40"), Guardians (42").</p>
+      </div>
+      <div class="kid">
+        <p class="kid-head"><strong>Ezra</strong><span>5 · 42"</span></p>
+        <p class="kid-rides">Radiator Springs Racers (40") and Guardians (42" — exactly, so it's a gate call). <strong>No Indiana Jones</strong> (46").</p>
+      </div>
+      <div class="kid">
+        <p class="kid-head"><strong>Zion</strong><span>3 · ~36"</span></p>
+        <p class="kid-rides">None of the three. Rides Storybook Land, Alice, Runaway Railway, Roger Rabbit, Pirates.</p>
+      </div>
+    </div>
+    <div class="artifact-callout artifact-callout--info">
+      <p class="artifact-callout__title">Rider Switch on Indiana Jones, RSR, and Guardians</p>
+      <p>One adult waits with Zion while the other rides with Zepha and Ezra, then the waiting adult skips the standby line. Also: kids under 7 must ride with someone 14 or older, so Ezra and Zion never ride alone.</p>
+    </div>
+  </section>
+
   <section class="ride-grid">
     <div class="ride-col">
-      <h3>Option 1 — Early Start · ride order</h3>
+      <h3>The plan — Option 1 · ride order</h3>
       <p class="ride-sub">Rope drop 8:00 AM · Single Pass for RSR</p>
       <ol class="ride-list">
-        <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · walk-on at rope drop</span></span></li>
-        <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland</span></span></li>
-        <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown</span></span></li>
-        <li><span><span class="ride">Roger Rabbit's Car Toon Spin</span><span class="meta">Toontown</span></span></li>
-        <li><span><span class="ride">Indiana Jones Adventure</span><span class="meta">Adventureland</span></span></li>
-        <li><span><span class="ride">Pirates of the Caribbean</span><span class="meta">New Orleans Square</span></span></li>
-        <li><span><span class="ride">Radiator Springs Racers</span><span class="meta">DCA · hop when your Single Pass window opens (40"+)</span></span></li>
-        <li><span><span class="ride">Guardians of the Galaxy — Mission: BREAKOUT!</span><span class="meta">DCA</span></span></li>
-      </ol>
-    </div>
-
-    <div class="ride-col">
-      <h3>Option 3 — Relaxed Morning · ride order</h3>
-      <p class="ride-sub">Arrive 9:30 AM · Single Pass only</p>
-      <ol class="ride-list">
-        <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown · first stop</span></span></li>
-        <li><span><span class="ride">Roger Rabbit's Car Toon Spin</span><span class="meta">Toontown</span></span></li>
-        <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · expect 25–35 min</span></span></li>
-        <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland</span></span></li>
-        <li><span><span class="ride">Pirates of the Caribbean</span><span class="meta">New Orleans Square</span></span></li>
-        <li><span><span class="ride">Indiana Jones Adventure</span><span class="meta">Adventureland</span></span></li>
-        <li><span><span class="ride">Radiator Springs Racers</span><span class="meta">DCA · hop when your Single Pass window opens (40"+)</span></span></li>
-        <li><span><span class="ride">Guardians of the Galaxy — Mission: BREAKOUT!</span><span class="meta">DCA</span></span></li>
+        <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · walk-on at rope drop · everyone</span></span></li>
+        <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland · everyone</span></span></li>
+        <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown · everyone</span></span></li>
+        <li><span><span class="ride">Roger Rabbit's Car Toon Spin</span><span class="meta">Toontown · everyone</span></span></li>
+        <li><span><span class="ride">Indiana Jones Adventure</span><span class="meta">Adventureland · 46" · Zepha only, Rider Switch</span></span></li>
+        <li><span><span class="ride">Pirates of the Caribbean</span><span class="meta">New Orleans Square · everyone</span></span></li>
+        <li><span><span class="ride">Radiator Springs Racers</span><span class="meta">DCA · Single Pass, 40"+ · Zepha + Ezra</span></span></li>
+        <li><span><span class="ride">Guardians of the Galaxy — Mission: BREAKOUT!</span><span class="meta">DCA · 42"+ · Zepha + Ezra (Ezra measures exactly 42")</span></span></li>
       </ol>
     </div>
   </section>
-  <p class="ride-note">Suggested order — a morning in Disneyland, then a hop to Disney California Adventure for Radiator Springs Racers and Guardians. The Single Pass return window and live waits set the exact timing; drop any bonus ride you skip.</p>
+  <p class="ride-note">Morning in Disneyland, then a hop to Disney California Adventure for Radiator Springs Racers and Guardians. The Single Pass return window and live waits set the exact timing; drop any bonus ride you skip.</p>
+
+  <details class="fallback">
+    <summary>Fallback only — Option 3 ride order (9:30 AM arrival)</summary>
+    <div class="ride-col">
+      <p class="ride-sub">Toontown first, then Fantasyland, then the hop to DCA.</p>
+      <ol class="ride-list">
+        <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown · first stop · everyone</span></span></li>
+        <li><span><span class="ride">Roger Rabbit's Car Toon Spin</span><span class="meta">Toontown · everyone</span></span></li>
+        <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · expect 25–35 min · everyone</span></span></li>
+        <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland · everyone</span></span></li>
+        <li><span><span class="ride">Pirates of the Caribbean</span><span class="meta">New Orleans Square · everyone</span></span></li>
+        <li><span><span class="ride">Indiana Jones Adventure</span><span class="meta">Adventureland · 46" · Zepha only, Rider Switch</span></span></li>
+        <li><span><span class="ride">Radiator Springs Racers</span><span class="meta">DCA · Single Pass, 40"+ · Zepha + Ezra</span></span></li>
+        <li><span><span class="ride">Guardians of the Galaxy — Mission: BREAKOUT!</span><span class="meta">DCA · 42"+ · Zepha + Ezra (Ezra measures exactly 42")</span></span></li>
+      </ol>
+    </div>
+  </details>
 
   <main class="artifact-prose">
-    <div class="pick-note" id="pickNote" hidden>
+    <div class="pick-note">
       <span class="artifact-badge artifact-badge--primary">Your pick</span>
-      <span id="pickText">Nothing selected yet — tap a plan above.</span>
+      <span>Option 1 — Early Start. 8:00 AM rope drop, Single Pass only. Tickets + parking paid Nov 28.</span>
     </div>
 
-    <h2>Which one should you choose?</h2>
-    <p class="artifact-muted">We're skipping Lightning Lane Multi Pass and buying a Single Pass for Radiator Springs Racers on the day — so the only real choice is arrival time.</p>
+    <h2>Why Option 1</h2>
+    <p class="artifact-muted">We're skipping Lightning Lane Multi Pass and buying a Single Pass for Radiator Springs Racers on the day — so the only real choice was arrival time, and rope drop is the simpler lane.</p>
     <div class="artifact-callout artifact-callout--success">
-      <p class="artifact-callout__title">Choose Option 1 if…</p>
-      <p>Your 3-, 5-, and 7-year-old are usually up early and can be at Disneyland for rope drop. It's simpler and cheaper.</p>
+      <p class="artifact-callout__title">Locked — Option 1</p>
+      <p>At the gate by 8:00, Storybook Land walk-on first, no Multi Pass. Fewest moving parts of any version of this day.</p>
     </div>
     <div class="artifact-callout artifact-callout--warning">
-      <p class="artifact-callout__title">Choose Option 3 if…</p>
-      <p>Mornings are chaotic, or your son's birthday morning should feel relaxed. Expect a midday Storybook Land wait.</p>
+      <p class="artifact-callout__title">Fallback — Option 3</p>
+      <p>If the morning goes sideways and you arrive at 9:30, use the fallback ride order above. Expect a midday Storybook Land wait.</p>
     </div>
 
     <div class="artifact-callout artifact-callout--info">
       <p class="artifact-callout__title">Day-of: buy the Single Pass</p>
-      <p>On Dec 4, open the Disneyland app and buy Lightning Lane Single Pass for Radiator Springs Racers only — for riders 40" and up. Skip the 3-year-old.</p>
+      <p>On Dec 4, open the Disneyland app and buy Lightning Lane Single Pass for Radiator Springs Racers for Zepha and Ezra only. Zion is 36" — under the 40" minimum — so he stays with whoever is on Rider Switch duty.</p>
     </div>
 
     <h2>Don't forget the birthday button</h2>
     <div class="artifact-callout artifact-callout--info">
       <p class="artifact-callout__title">Free Birthday Button — City Hall</p>
-      <p>In <strong>Option 1</strong> it fits naturally at 8:00 AM. In <strong>Option 3</strong>, make it a quick stop before heading to Toontown — or ask a cast member at the gate.</p>
+      <p>On the Option 1 plan it fits naturally right after rope drop — grab it at City Hall on the way in, or ask a cast member at the gate so you don't walk back for it.</p>
     </div>
 
-    <h2>To turn this into a step-by-step plan</h2>
-    <p class="artifact-muted">Answer these three and you'll get a minute-by-minute itinerary plus a Lightning Lane booking cheat sheet in the exact order to tap on your phone.</p>
+    <h2>Still open</h2>
+    <p class="artifact-muted">One answer left, and this becomes a minute-by-minute itinerary plus a Lightning Lane booking cheat sheet in the exact order to tap on your phone.</p>
     <ul class="checklist">
-      <li>
-        <span class="num">1</span>
-        <p><span class="q">Option 1 or Option 3?</span><br>Early Start or Relaxed Morning.</p>
+      <li class="done">
+        <span class="num">✓</span>
+        <p><span class="q">Option 1 or Option 3?</span><br>Option 1 — Early Start. Locked.</p>
       </li>
-      <li>
-        <span class="num">2</span>
-        <p><span class="q">Any bonus rides?</span><br>Pirates, Alice in Wonderland, Roger Rabbit, Indiana Jones, or Guardians?</p>
+      <li class="done">
+        <span class="num">✓</span>
+        <p><span class="q">Kids' heights?</span><br>Zepha ~50", Ezra 42", Zion ~36" — see the rider table above.</p>
       </li>
       <li>
         <span class="num">3</span>
-        <p><span class="q">Roughly what are the kids' heights?</span><br>3yo under 32", 5yo around 40", 7yo around 46"? This affects Rider Switch and what they can ride.</p>
+        <p><span class="q">Any bonus rides to drop?</span><br>All eight are in the order. Guardians is the one to cut if Ezra isn't feeling a 42" gate call — say the word and I'll rebuild the timing.</p>
       </li>
     </ul>
 
     <hr>
-    <p class="footnote">Heights, wait times, and prices are estimates from your planning guide — confirm in the Disneyland app on the day. Plans and prices can change.</p>
+    <p class="footnote">Last updated Nov 28, 2026. Heights are your measurements; ride minimums and wait times are Disney's published figures — a cast member measures at the gate and the app is the authority on the day.</p>
   </main>
 </div>
-
-<script>
-  (function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.plan-card'));
-    var note = document.getElementById('pickNote');
-    var text = document.getElementById('pickText');
-    var labels = {
-      early: 'Option 1 — Early Start. 8:00 AM rope drop, Single Pass only. Simple and low-stress.',
-      relaxed: 'Option 3 — Relaxed Morning. 9:30 AM arrival, Single Pass only. Slower start, less rushing.'
-    };
-
-    function pick(plan) {
-      cards.forEach(function (card) {
-        var on = card.getAttribute('data-plan') === plan;
-        card.setAttribute('data-picked', on ? 'true' : 'false');
-        var btn = card.querySelector('[data-pick]');
-        if (btn) {
-          btn.textContent = on ? 'Selected' : 'Choose ' + (card.getAttribute('data-plan') === 'early' ? 'Option 1' : 'Option 3');
-          btn.classList.toggle('artifact-btn--primary', on);
-        }
-      });
-      text.textContent = labels[plan];
-      note.hidden = false;
-    }
-
-    cards.forEach(function (card) {
-      var btn = card.querySelector('[data-pick]');
-      if (btn) btn.addEventListener('click', function () { pick(card.getAttribute('data-plan')); });
-    });
-  })();
-</script>
 </body>
 </html>
