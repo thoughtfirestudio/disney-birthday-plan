@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Disneyland Birthday — Plan Comparison</title>
+<style>
+/* Calculator reference: cool paper and ink in light mode, soft charcoal in dark.
+   Values are visual estimates; ink, accents and focus rings are tuned for contrast. */
+:root,
+[data-artifact-theme="light"] {
+  color-scheme: light;
+  --artifact-color-backdrop: #e3e8eb;
+  --artifact-color-canvas: #eaf0f3;
+  --artifact-color-surface: #edf2f5;
+  --artifact-color-control: #dce5ec;
+  --artifact-color-control-hover: #d1dde7;
+  --artifact-color-text: #253858;
+  --artifact-color-text-muted: #536378;
+  --artifact-color-divider: #c6d0da;
+  --artifact-color-control-border: #68798a;
+  --artifact-color-positive: #006a51;
+  --artifact-color-danger: #9c3443;
+  --artifact-color-link: #235590;
+  --artifact-color-focus: #235590;
+  --artifact-color-focus-ring: rgba(35, 85, 144, 0.34);
+  --artifact-color-selection: #c9dcf3;
+  --artifact-color-overlay: rgba(24, 36, 54, 0.42);
+  --artifact-color-code-canvas: #dfe8ef;
+  --artifact-color-primary: #253858;
+  --artifact-color-primary-hover: #33496e;
+  --artifact-color-on-primary: #eaf0f3;
+  --artifact-color-info: #235590;
+  --artifact-color-info-surface: #e2ecf8;
+  --artifact-color-info-border: #9fbedd;
+  --artifact-color-success: #006a51;
+  --artifact-color-success-surface: #def1e9;
+  --artifact-color-success-border: #8fcbb7;
+  --artifact-color-warning: #7a5200;
+  --artifact-color-warning-surface: #f8efd9;
+  --artifact-color-warning-border: #d8bd7a;
+  --artifact-color-danger-surface: #f7e4e7;
+  --artifact-color-danger-border: #d8a6af;
+}
+
+/* Share the dark palette between explicit selection and the OS preference.
+   An explicit light/dark choice on the root wins over the preference. */
+[data-artifact-theme="dark"] {
+  color-scheme: dark;
+  --artifact-color-backdrop: #1a1b20;
+  --artifact-color-canvas: #23242b;
+  --artifact-color-surface: #2a2b34;
+  --artifact-color-control: #212229;
+  --artifact-color-control-hover: #373944;
+  --artifact-color-text: #f7f9fc;
+  --artifact-color-text-muted: #b1b7c3;
+  --artifact-color-divider: #41434e;
+  --artifact-color-control-border: #828899;
+  --artifact-color-positive: #46d8ab;
+  --artifact-color-danger: #f28493;
+  --artifact-color-link: #a5caff;
+  --artifact-color-focus: #a5caff;
+  --artifact-color-focus-ring: rgba(165, 202, 255, 0.4);
+  --artifact-color-selection: #2b4363;
+  --artifact-color-overlay: rgba(0, 0, 0, 0.62);
+  --artifact-color-code-canvas: #1b1c22;
+  --artifact-color-primary: #f7f9fc;
+  --artifact-color-primary-hover: #dde4ee;
+  --artifact-color-on-primary: #1a1b20;
+  --artifact-color-info: #a5caff;
+  --artifact-color-info-surface: #1d2a3b;
+  --artifact-color-info-border: #33506f;
+  --artifact-color-success: #46d8ab;
+  --artifact-color-success-surface: #173029;
+  --artifact-color-success-border: #2f6b57;
+  --artifact-color-warning: #f0c266;
+  --artifact-color-warning-surface: #2e2718;
+  --artifact-color-warning-border: #6b5726;
+  --artifact-color-danger-surface: #342026;
+  --artifact-color-danger-border: #6f3a45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-artifact-theme="light"], [data-artifact-theme="dark"]) {
+    color-scheme: dark;
+    --artifact-color-backdrop: #1a1b20;
+    --artifact-color-canvas: #23242b;
+    --artifact-color-surface: #2a2b34;
+    --artifact-color-control: #212229;
+    --artifact-color-control-hover: #373944;
+    --artifact-color-text: #f7f9fc;
+    --artifact-color-text-muted: #b1b7c3;
+    --artifact-color-divider: #41434e;
+    --artifact-color-control-border: #828899;
+    --artifact-color-positive: #46d8ab;
+    --artifact-color-danger: #f28493;
+    --artifact-color-link: #a5caff;
+    --artifact-color-focus: #a5caff;
+    --artifact-color-focus-ring: rgba(165, 202, 255, 0.4);
+    --artifact-color-selection: #2b4363;
+    --artifact-color-overlay: rgba(0, 0, 0, 0.62);
+    --artifact-color-code-canvas: #1b1c22;
+    --artifact-color-primary: #f7f9fc;
+    --artifact-color-primary-hover: #dde4ee;
+    --artifact-color-on-primary: #1a1b20;
+    --artifact-color-info: #a5caff;
+    --artifact-color-info-surface: #1d2a3b;
+    --artifact-color-info-border: #33506f;
+    --artifact-color-success: #46d8ab;
+    --artifact-color-success-surface: #173029;
+    --artifact-color-success-border: #2f6b57;
+    --artifact-color-warning: #f0c266;
+    --artifact-color-warning-surface: #2e2718;
+    --artifact-color-warning-border: #6b5726;
+    --artifact-color-danger-surface: #342026;
+    --artifact-color-danger-border: #6f3a45;
+  }
+}
+
+/* Type system: system UI for interface, system serif for editorial pull-quotes,
+   and a monospace stack for code. Sizes are a 1.25-ish modular scale at a 16px root. */
+:root {
+  --artifact-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --artifact-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --artifact-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --artifact-text-xs: 0.75rem;
+  --artifact-text-sm: 0.875rem;
+  --artifact-text-md: 1rem;
+  --artifact-text-lg: 1.125rem;
+  --artifact-text-xl: 1.25rem;
+  --artifact-text-2xl: 1.5rem;
+  --artifact-text-3xl: 2rem;
+  --artifact-text-4xl: 2.5rem;
+  --artifact-text-5xl: 3.5rem;
+
+  --artifact-leading-none: 1;
+  --artifact-leading-tight: 1.15;
+  --artifact-leading-snug: 1.35;
+  --artifact-leading-normal: 1.6;
+  --artifact-leading-relaxed: 1.75;
+
+  --artifact-weight-regular: 400;
+  --artifact-weight-medium: 500;
+  --artifact-weight-semibold: 600;
+  --artifact-weight-bold: 700;
+
+  --artifact-tracking-tight: -0.02em;
+  --artifact-tracking-normal: 0;
+  --artifact-tracking-wide: 0.08em;
+
+  --artifact-measure: 68ch;
+  --artifact-measure-narrow: 52ch;
+}
+
+/* 4px rhythm, with an 8px rhythm for larger layout steps (at a 16px root).
+   Use the semantic aliases so density can change without resizing the scale. */
+:root {
+  --artifact-space-0: 0;
+  --artifact-space-2: 0.125rem; /* Optical adjustments only. */
+  --artifact-space-4: 0.25rem;
+  --artifact-space-8: 0.5rem;
+  --artifact-space-12: 0.75rem;
+  --artifact-space-16: 1rem;
+  --artifact-space-20: 1.25rem;
+  --artifact-space-24: 1.5rem;
+  --artifact-space-32: 2rem;
+  --artifact-space-40: 2.5rem;
+  --artifact-space-48: 3rem;
+  --artifact-space-56: 3.5rem;
+  --artifact-space-64: 4rem;
+  --artifact-space-80: 5rem;
+  --artifact-space-96: 6rem;
+
+  --artifact-gap-inline: var(--artifact-space-8);
+  --artifact-gap-field: var(--artifact-space-8);
+  --artifact-gap-stack: var(--artifact-space-16);
+  --artifact-gap-section: var(--artifact-space-32);
+  --artifact-page-gutter: var(--artifact-space-24);
+  --artifact-panel-padding: var(--artifact-space-24);
+  --artifact-control-padding-inline: var(--artifact-space-16);
+  /* Preserve a 48 CSS px hit area even if an artifact uses a smaller root font. */
+  --artifact-target-min: max(48px, var(--artifact-space-48));
+  --artifact-keypad-gap: var(--artifact-space-16);
+  --artifact-keypad-key-size: var(--artifact-space-56);
+  --artifact-keypad-inset: var(--artifact-space-24);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --artifact-page-gutter: var(--artifact-space-16);
+    --artifact-panel-padding: var(--artifact-space-16);
+    --artifact-gap-section: var(--artifact-space-24);
+  }
+}
+
+/* Shape and motion. Radii follow the soft rounded controls in the reference;
+   shadows are intentionally quiet so surfaces read by tone and border first. */
+:root {
+  --artifact-radius-xs: 4px;
+  --artifact-radius-sm: 8px;
+  --artifact-radius-md: 12px;
+  --artifact-radius-lg: 16px;
+  --artifact-radius-xl: 24px;
+  --artifact-radius-pill: 999px;
+
+  --artifact-border-width: 1px;
+  --artifact-border-width-strong: 1.5px;
+
+  --artifact-shadow-1: 0 1px 2px rgba(8, 12, 20, 0.1), 0 1px 1px rgba(8, 12, 20, 0.06);
+  --artifact-shadow-2: 0 8px 24px rgba(8, 12, 20, 0.14), 0 2px 6px rgba(8, 12, 20, 0.08);
+
+  --artifact-duration-fast: 120ms;
+  --artifact-duration-base: 200ms;
+  --artifact-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --artifact-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  --artifact-focus-width: 2px;
+  --artifact-focus-offset: 2px;
+}
+
+/* Base layer: document primitives and a few layout utilities.
+   Load this after the token files, or use /styles/artifact.css for everything. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--artifact-color-canvas);
+  color: var(--artifact-color-text);
+  font-family: var(--artifact-font-sans);
+  font-size: var(--artifact-text-md);
+  line-height: var(--artifact-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--artifact-color-selection);
+  color: var(--artifact-color-text);
+}
+
+:focus-visible {
+  outline: var(--artifact-focus-width) solid var(--artifact-color-focus);
+  outline-offset: var(--artifact-focus-offset);
+  border-radius: var(--artifact-radius-xs);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.5em;
+  color: var(--artifact-color-text);
+  font-weight: var(--artifact-weight-semibold);
+  line-height: var(--artifact-leading-tight);
+  letter-spacing: var(--artifact-tracking-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, var(--artifact-text-5xl));
+}
+
+h2 {
+  font-size: var(--artifact-text-3xl);
+}
+
+h3 {
+  font-size: var(--artifact-text-2xl);
+}
+
+h4 {
+  font-size: var(--artifact-text-xl);
+}
+
+h5 {
+  font-size: var(--artifact-text-lg);
+}
+
+h6 {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+  font-weight: var(--artifact-weight-semibold);
+  letter-spacing: var(--artifact-tracking-wide);
+  text-transform: uppercase;
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote,
+pre,
+table {
+  margin: 0 0 1.1em;
+}
+
+p:last-child,
+ul:last-child,
+ol:last-child,
+dl:last-child,
+figure:last-child,
+blockquote:last-child,
+pre:last-child,
+table:last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+li > ul,
+li > ol {
+  margin-top: 0.35em;
+  margin-bottom: 0;
+}
+
+dl dt {
+  font-weight: var(--artifact-weight-semibold);
+}
+
+dl dd {
+  margin: 0 0 0.6em 1.2em;
+}
+
+a {
+  color: var(--artifact-color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+strong,
+b {
+  font-weight: var(--artifact-weight-semibold);
+}
+
+small {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-sm);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--artifact-font-mono);
+  font-size: 0.9em;
+}
+
+code {
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--artifact-color-divider);
+  border-radius: var(--artifact-radius-xs);
+  background: var(--artifact-color-code-canvas);
+}
+
+pre {
+  padding: var(--artifact-space-16);
+  overflow: auto;
+  border: 1px solid var(--artifact-color-divider);
+  border-radius: var(--artifact-radius-lg);
+  background: var(--artifact-color-code-canvas);
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--artifact-text-sm);
+  white-space: pre;
+}
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--artifact-color-control-border);
+  border-bottom-width: 2px;
+  border-radius: var(--artifact-radius-xs);
+  background: var(--artifact-color-control);
+}
+
+blockquote {
+  padding-left: var(--artifact-space-16);
+  border-left: 3px solid var(--artifact-color-control-border);
+  color: var(--artifact-color-text-muted);
+  font-style: italic;
+}
+
+hr {
+  margin: var(--artifact-space-32) 0;
+  border: 0;
+  border-top: 1px solid var(--artifact-color-divider);
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+  border-radius: var(--artifact-radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--artifact-text-sm);
+}
+
+th,
+td {
+  padding: var(--artifact-space-12);
+  border-bottom: 1px solid var(--artifact-color-divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+  font-weight: var(--artifact-weight-semibold);
+  letter-spacing: var(--artifact-tracking-wide);
+  text-transform: uppercase;
+}
+
+tbody tr:hover {
+  background: var(--artifact-color-control);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Layout utilities. Prefer these over ad-hoc inline spacing. */
+.artifact-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--artifact-page-gutter);
+}
+
+.artifact-prose {
+  max-width: var(--artifact-measure);
+  margin-inline: auto;
+  padding: var(--artifact-space-48) var(--artifact-page-gutter);
+}
+
+.artifact-prose > :first-child {
+  margin-top: 0;
+}
+
+.artifact-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.artifact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--artifact-gap-stack);
+}
+
+.artifact-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--artifact-gap-inline);
+}
+
+.artifact-grid {
+  display: grid;
+  gap: var(--artifact-gap-stack);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.artifact-section {
+  padding-block: var(--artifact-gap-section);
+  border-top: 1px solid var(--artifact-color-divider);
+}
+
+.artifact-section:first-child {
+  border-top: 0;
+}
+
+.artifact-canvas-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--artifact-space-24);
+}
+
+.artifact-lede {
+  max-width: var(--artifact-measure);
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xl);
+  line-height: var(--artifact-leading-snug);
+  text-wrap: pretty;
+}
+
+.artifact-muted {
+  color: var(--artifact-color-text-muted);
+}
+
+.artifact-eyebrow {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+  font-weight: var(--artifact-weight-semibold);
+  letter-spacing: var(--artifact-tracking-wide);
+  text-transform: uppercase;
+}
+
+.artifact-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  [data-artifact-theme] {
+    color-scheme: light;
+    --artifact-color-backdrop: #ffffff;
+    --artifact-color-canvas: #ffffff;
+    --artifact-color-surface: #ffffff;
+    --artifact-color-control: #f3f4f6;
+    --artifact-color-control-hover: #e8eaed;
+    --artifact-color-text: #111111;
+    --artifact-color-text-muted: #444444;
+    --artifact-color-divider: #d9dde3;
+    --artifact-color-control-border: #777777;
+    --artifact-color-link: #1a4fa0;
+    --artifact-color-code-canvas: #f6f7f9;
+    --artifact-color-selection: #dbeafe;
+  }
+
+  body {
+    min-height: auto;
+  }
+
+  .artifact-nav,
+  .artifact-toolbar,
+  .artifact-segmented {
+    display: none !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  pre,
+  blockquote,
+  tr {
+    break-inside: avoid;
+  }
+}
+
+/* Component layer: small, composable pieces built from the token set.
+   Classes are intentionally opt-in; bare elements stay useful for prose. */
+
+/* Buttons */
+.artifact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--artifact-space-8);
+  min-height: var(--artifact-target-min);
+  padding: 0 var(--artifact-control-padding-inline);
+  border: 1px solid var(--artifact-color-control-border);
+  border-radius: var(--artifact-radius-md);
+  background: var(--artifact-color-control);
+  color: var(--artifact-color-text);
+  font: inherit;
+  font-size: var(--artifact-text-sm);
+  font-weight: var(--artifact-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--artifact-duration-fast) var(--artifact-ease-standard),
+    border-color var(--artifact-duration-fast) var(--artifact-ease-standard),
+    transform var(--artifact-duration-fast) var(--artifact-ease-standard);
+}
+
+.artifact-btn:hover {
+  background: var(--artifact-color-control-hover);
+}
+
+.artifact-btn:active {
+  transform: translateY(1px);
+}
+
+.artifact-btn[disabled],
+.artifact-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.artifact-btn--primary {
+  border-color: var(--artifact-color-primary);
+  background: var(--artifact-color-primary);
+  color: var(--artifact-color-on-primary);
+}
+
+.artifact-btn--primary:hover {
+  border-color: var(--artifact-color-primary-hover);
+  background: var(--artifact-color-primary-hover);
+}
+
+.artifact-btn--danger {
+  border-color: var(--artifact-color-danger);
+  background: var(--artifact-color-danger);
+  color: var(--artifact-color-canvas);
+}
+
+.artifact-btn--danger:hover {
+  filter: brightness(1.08);
+}
+
+.artifact-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.artifact-btn--ghost:hover {
+  background: var(--artifact-color-control);
+}
+
+.artifact-btn--block {
+  width: 100%;
+}
+
+.artifact-btn--sm {
+  padding-inline: var(--artifact-space-12);
+  font-size: var(--artifact-text-xs);
+}
+
+.artifact-btn--lg {
+  min-height: 56px;
+  padding-inline: var(--artifact-space-24);
+  font-size: var(--artifact-text-md);
+}
+
+.artifact-btn--icon {
+  width: var(--artifact-target-min);
+  padding: 0;
+}
+
+/* Fields */
+.artifact-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--artifact-gap-field);
+}
+
+.artifact-label {
+  color: var(--artifact-color-text);
+  font-size: var(--artifact-text-sm);
+  font-weight: var(--artifact-weight-medium);
+}
+
+.artifact-help {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+  line-height: var(--artifact-leading-snug);
+}
+
+.artifact-input,
+.artifact-select,
+.artifact-textarea {
+  width: 100%;
+  min-height: var(--artifact-target-min);
+  padding: 0 var(--artifact-space-12);
+  border: 1px solid var(--artifact-color-control-border);
+  border-radius: var(--artifact-radius-md);
+  background: var(--artifact-color-surface);
+  color: var(--artifact-color-text);
+  font: inherit;
+  font-size: var(--artifact-text-sm);
+  transition: border-color var(--artifact-duration-fast) var(--artifact-ease-standard),
+    box-shadow var(--artifact-duration-fast) var(--artifact-ease-standard);
+}
+
+.artifact-input::placeholder,
+.artifact-textarea::placeholder {
+  color: var(--artifact-color-text-muted);
+}
+
+.artifact-textarea {
+  min-height: 120px;
+  padding-block: var(--artifact-space-12);
+  line-height: var(--artifact-leading-normal);
+  resize: vertical;
+}
+
+.artifact-input:focus-visible,
+.artifact-select:focus-visible,
+.artifact-textarea:focus-visible {
+  border-color: var(--artifact-color-focus);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--artifact-color-focus-ring);
+}
+
+.artifact-check {
+  display: flex;
+  align-items: center;
+  gap: var(--artifact-space-8);
+  min-height: var(--artifact-target-min);
+  font-size: var(--artifact-text-sm);
+}
+
+.artifact-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--artifact-color-link);
+}
+
+/* Surfaces */
+.artifact-card {
+  padding: var(--artifact-panel-padding);
+  border: 1px solid var(--artifact-color-divider);
+  border-radius: var(--artifact-radius-lg);
+  background: var(--artifact-color-surface);
+  box-shadow: var(--artifact-shadow-1);
+}
+
+.artifact-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--artifact-gap-stack);
+  margin-bottom: var(--artifact-space-12);
+}
+
+.artifact-card__title {
+  margin: 0;
+  font-size: var(--artifact-text-lg);
+}
+
+.artifact-card__meta {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+}
+
+.artifact-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--artifact-gap-inline);
+  margin-top: var(--artifact-space-16);
+}
+
+/* Callouts */
+.artifact-callout {
+  --callout-surface: var(--artifact-color-surface);
+  --callout-border: var(--artifact-color-divider);
+  --callout-accent: var(--artifact-color-control-border);
+  padding: var(--artifact-space-16);
+  border: 1px solid var(--callout-border);
+  border-left: 3px solid var(--callout-accent);
+  border-radius: var(--artifact-radius-md);
+  background: var(--callout-surface);
+  color: var(--artifact-color-text);
+}
+
+.artifact-callout__title {
+  margin: 0 0 0.25em;
+  color: var(--callout-accent);
+  font-size: var(--artifact-text-sm);
+  font-weight: var(--artifact-weight-semibold);
+}
+
+.artifact-callout--info {
+  --callout-surface: var(--artifact-color-info-surface);
+  --callout-border: var(--artifact-color-info-border);
+  --callout-accent: var(--artifact-color-info);
+}
+
+.artifact-callout--success {
+  --callout-surface: var(--artifact-color-success-surface);
+  --callout-border: var(--artifact-color-success-border);
+  --callout-accent: var(--artifact-color-success);
+}
+
+.artifact-callout--warning {
+  --callout-surface: var(--artifact-color-warning-surface);
+  --callout-border: var(--artifact-color-warning-border);
+  --callout-accent: var(--artifact-color-warning);
+}
+
+.artifact-callout--danger {
+  --callout-surface: var(--artifact-color-danger-surface);
+  --callout-border: var(--artifact-color-danger-border);
+  --callout-accent: var(--artifact-color-danger);
+}
+
+/* Badges */
+.artifact-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  padding: 0.2em 0.6em;
+  border-radius: var(--artifact-radius-pill);
+  background: var(--artifact-color-control);
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+  font-weight: var(--artifact-weight-semibold);
+  letter-spacing: var(--artifact-tracking-wide);
+  line-height: var(--artifact-leading-snug);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.artifact-badge--primary {
+  background: var(--artifact-color-primary);
+  color: var(--artifact-color-on-primary);
+}
+
+.artifact-badge--success {
+  background: var(--artifact-color-success-surface);
+  color: var(--artifact-color-success);
+}
+
+.artifact-badge--warning {
+  background: var(--artifact-color-warning-surface);
+  color: var(--artifact-color-warning);
+}
+
+.artifact-badge--danger {
+  background: var(--artifact-color-danger-surface);
+  color: var(--artifact-color-danger);
+}
+
+/* Tables */
+.artifact-table-wrap {
+  margin: 0 0 1.1em;
+  overflow-x: auto;
+  border: 1px solid var(--artifact-color-divider);
+  border-radius: var(--artifact-radius-lg);
+}
+
+.artifact-table {
+  margin: 0;
+  font-size: var(--artifact-text-sm);
+}
+
+.artifact-table th,
+.artifact-table td {
+  padding: var(--artifact-space-12) var(--artifact-space-16);
+}
+
+.artifact-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.artifact-table--compact th,
+.artifact-table--compact td {
+  padding: var(--artifact-space-8) var(--artifact-space-12);
+}
+
+/* Tabs */
+.artifact-tabs {
+  display: flex;
+  gap: var(--artifact-space-4);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--artifact-color-divider);
+}
+
+.artifact-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--artifact-target-min);
+  padding: 0 var(--artifact-space-12);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--artifact-color-text-muted);
+  font: inherit;
+  font-size: var(--artifact-text-sm);
+  font-weight: var(--artifact-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--artifact-duration-fast) var(--artifact-ease-standard),
+    border-color var(--artifact-duration-fast) var(--artifact-ease-standard);
+}
+
+.artifact-tab:hover {
+  color: var(--artifact-color-text);
+}
+
+.artifact-tab[aria-selected="true"] {
+  border-bottom-color: var(--artifact-color-focus);
+  color: var(--artifact-color-text);
+}
+
+.artifact-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.artifact-tab-panel {
+  padding-top: var(--artifact-gap-stack);
+}
+
+/* Navigation and toolbars */
+.artifact-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--artifact-space-16);
+  padding: var(--artifact-space-12) var(--artifact-page-gutter);
+  border-bottom: 1px solid var(--artifact-color-divider);
+  background: var(--artifact-color-surface);
+}
+
+.artifact-nav__brand {
+  color: var(--artifact-color-text);
+  font-size: var(--artifact-text-sm);
+  font-weight: var(--artifact-weight-semibold);
+  letter-spacing: var(--artifact-tracking-tight);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.artifact-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--artifact-space-4);
+  align-items: center;
+  margin-left: auto;
+}
+
+.artifact-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--artifact-target-min);
+  padding: 0 var(--artifact-space-12);
+  border-radius: var(--artifact-radius-sm);
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-sm);
+  text-decoration: none;
+}
+
+.artifact-nav__link:hover {
+  background: var(--artifact-color-control);
+  color: var(--artifact-color-text);
+}
+
+.artifact-nav__link[aria-current="page"] {
+  background: var(--artifact-color-control);
+  color: var(--artifact-color-text);
+  font-weight: var(--artifact-weight-semibold);
+}
+
+.artifact-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--artifact-gap-inline);
+}
+
+.artifact-toolbar__spacer {
+  flex: 1;
+}
+
+/* Segmented control (light / auto / dark style toggles) */
+.artifact-segmented {
+  display: inline-flex;
+  gap: var(--artifact-space-4);
+  padding: var(--artifact-space-4);
+  border: 1px solid var(--artifact-color-divider);
+  border-radius: var(--artifact-radius-pill);
+  background: var(--artifact-color-control);
+}
+
+.artifact-segmented button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--artifact-target-min);
+  padding: 0 var(--artifact-space-12);
+  border: 0;
+  border-radius: var(--artifact-radius-pill);
+  background: none;
+  color: var(--artifact-color-text-muted);
+  font: inherit;
+  font-size: var(--artifact-text-xs);
+  font-weight: var(--artifact-weight-semibold);
+  cursor: pointer;
+}
+
+.artifact-segmented button:hover {
+  color: var(--artifact-color-text);
+}
+
+.artifact-segmented button[aria-pressed="true"] {
+  background: var(--artifact-color-surface);
+  color: var(--artifact-color-text);
+  box-shadow: var(--artifact-shadow-1);
+}
+
+/* Misc */
+.artifact-divider {
+  margin: var(--artifact-gap-section) 0;
+  border: 0;
+  border-top: 1px solid var(--artifact-color-divider);
+}
+
+.artifact-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--artifact-space-4);
+}
+
+.artifact-stat__value {
+  font-size: var(--artifact-text-3xl);
+  font-weight: var(--artifact-weight-semibold);
+  line-height: var(--artifact-leading-none);
+  letter-spacing: var(--artifact-tracking-tight);
+}
+
+.artifact-stat__label {
+  color: var(--artifact-color-text-muted);
+  font-size: var(--artifact-text-xs);
+  font-weight: var(--artifact-weight-semibold);
+  letter-spacing: var(--artifact-tracking-wide);
+  text-transform: uppercase;
+}
+
+</style>
+<style>
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--artifact-gap-section);
+    margin-block: var(--artifact-space-24);
+  }
+  .plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--artifact-space-16);
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    border-radius: var(--artifact-radius-lg);
+    background: var(--artifact-color-surface);
+    padding: var(--artifact-panel-padding);
+    transition: border-color var(--artifact-duration-fast) var(--artifact-ease-standard),
+                box-shadow var(--artifact-duration-fast) var(--artifact-ease-standard);
+  }
+  .plan-card[data-picked="true"] {
+    border-color: var(--artifact-color-primary);
+    box-shadow: var(--artifact-shadow-2);
+  }
+  .plan-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--artifact-space-12);
+  }
+  .plan-card__title {
+    margin: 0;
+    font-size: var(--artifact-text-xl);
+    line-height: var(--artifact-leading-tight);
+  }
+  .plan-card__sub {
+    margin: 0;
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-sm);
+  }
+  .plan-list {
+    display: grid;
+    gap: var(--artifact-space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plan-list > div {
+    display: grid;
+    gap: 2px;
+    font-size: var(--artifact-text-sm);
+  }
+  .plan-list dt {
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-xs);
+    font-weight: var(--artifact-weight-semibold);
+    letter-spacing: var(--artifact-tracking-wide);
+    text-transform: uppercase;
+  }
+  .plan-list dd {
+    margin: 0;
+  }
+  .plan-card__foot {
+    margin-top: auto;
+    padding-top: var(--artifact-space-12);
+    border-top: var(--artifact-border-width) solid var(--artifact-color-divider);
+  }
+  .pick-note {
+    display: flex;
+    align-items: center;
+    gap: var(--artifact-space-12);
+    flex-wrap: wrap;
+    padding: var(--artifact-space-16);
+    border: var(--artifact-border-width) solid var(--artifact-color-info-border);
+    border-radius: var(--artifact-radius-md);
+    background: var(--artifact-color-info-surface);
+    margin-block: var(--artifact-space-24);
+  }
+  .checklist {
+    display: grid;
+    gap: var(--artifact-space-12);
+    margin: var(--artifact-space-16) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checklist li {
+    display: flex;
+    gap: var(--artifact-space-12);
+    align-items: flex-start;
+    padding: var(--artifact-space-12) var(--artifact-space-16);
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    border-radius: var(--artifact-radius-md);
+    background: var(--artifact-color-surface);
+  }
+  .checklist .num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: var(--artifact-radius-pill);
+    background: var(--artifact-color-primary);
+    color: var(--artifact-color-on-primary);
+    font-size: var(--artifact-text-xs);
+    font-weight: var(--artifact-weight-bold);
+  }
+  .checklist p { margin: 0; font-size: var(--artifact-text-sm); }
+  .checklist .q { font-weight: var(--artifact-weight-semibold); }
+  .footnote { color: var(--artifact-color-text-muted); font-size: var(--artifact-text-xs); }
+</style>
+</head>
+<body>
+<div class="artifact-container">
+  <header class="artifact-prose">
+    <p class="artifact-eyebrow">Disneyland · Birthday Planning</p>
+    <h1>Happy early birthday to your son! 🎉</h1>
+    <p class="artifact-lede">Two clean ways to run the day. Pick the one that matches how your 3-, 5-, and 7-year-old actually wake up — then we turn it into a minute-by-minute plan.</p>
+  </header>
+
+  <div class="plan-grid">
+    <section class="plan-card" data-plan="early" data-picked="false">
+      <div class="plan-card__head">
+        <div>
+          <h2 class="plan-card__title">Option 1 — Early Start</h2>
+          <p class="plan-card__sub">8:00 AM rope drop</p>
+        </div>
+        <span class="artifact-badge artifact-badge--success">Simpler &amp; cheaper</span>
+      </div>
+
+      <dl class="plan-list">
+        <div><dt>Arrival</dt><dd>8:00 AM rope drop</dd></div>
+        <div><dt>Passes</dt><dd>Single Pass only — Radiator Springs Racers</dd></div>
+        <div><dt>Best for</dt><dd>Kids who wake early and can handle a full rope-drop day</dd></div>
+        <div><dt>Big advantage</dt><dd>Saves money on Multi Pass; Storybook Land line is easier early</dd></div>
+        <div><dt>Watch out</dt><dd>You must be at the gate, ready to go, at 8:00</dd></div>
+      </dl>
+
+      <div class="plan-card__foot">
+        <button class="artifact-btn artifact-btn--primary artifact-btn--block" type="button" data-pick="early">Choose Option 1</button>
+      </div>
+    </section>
+
+    <section class="plan-card" data-plan="relaxed" data-picked="false">
+      <div class="plan-card__head">
+        <div>
+          <h2 class="plan-card__title">Option 3 — Relaxed Morning</h2>
+          <p class="plan-card__sub">9:30 AM arrival</p>
+        </div>
+        <span class="artifact-badge artifact-badge--warning">Slower &amp; smoother</span>
+      </div>
+
+      <dl class="plan-list">
+        <div><dt>Arrival</dt><dd>9:30 AM</dd></div>
+        <div><dt>Passes</dt><dd>Multi Pass + Single Pass</dd></div>
+        <div><dt>Best for</dt><dd>Kids who need a slower morning, or you'd rather pay to skip more lines</dd></div>
+        <div><dt>Big advantage</dt><dd>Less rushing; Toontown while waiting for Runaway Railway</dd></div>
+        <div><dt>Watch out</dt><dd>Storybook Land may be a 25–35 min midday standby wait; you'll pay for Multi Pass</dd></div>
+      </dl>
+
+      <div class="plan-card__foot">
+        <button class="artifact-btn artifact-btn--block" type="button" data-pick="relaxed">Choose Option 3</button>
+      </div>
+    </section>
+  </div>
+
+  <main class="artifact-prose">
+    <div class="pick-note" id="pickNote" hidden>
+      <span class="artifact-badge artifact-badge--primary">Your pick</span>
+      <span id="pickText">Nothing selected yet — tap a plan above.</span>
+    </div>
+
+    <h2>Which one should you choose?</h2>
+    <div class="artifact-callout artifact-callout--success">
+      <p class="artifact-callout__title">Choose Option 1 if…</p>
+      <p>Your 3-, 5-, and 7-year-old are usually up early and can be at Disneyland for rope drop. It's simpler and cheaper.</p>
+    </div>
+    <div class="artifact-callout artifact-callout--warning">
+      <p class="artifact-callout__title">Choose Option 3 if…</p>
+      <p>Mornings are chaotic, or your son's birthday morning should feel relaxed. Just budget for Multi Pass and expect a midday Storybook Land wait.</p>
+    </div>
+
+    <h2>Don't forget the birthday button</h2>
+    <div class="artifact-callout artifact-callout--info">
+      <p class="artifact-callout__title">Free Birthday Button — City Hall</p>
+      <p>In <strong>Option 1</strong> it fits naturally at 8:00 AM. In <strong>Option 3</strong>, make it a quick stop before heading to Toontown — or ask a cast member at the gate.</p>
+    </div>
+
+    <h2>To turn this into a step-by-step plan</h2>
+    <p class="artifact-muted">Answer these three and you'll get a minute-by-minute itinerary plus a Lightning Lane booking cheat sheet in the exact order to tap on your phone.</p>
+    <ul class="checklist">
+      <li>
+        <span class="num">1</span>
+        <p><span class="q">Option 1 or Option 3?</span><br>Early Start or Relaxed Morning.</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <p><span class="q">Any bonus rides?</span><br>Pirates, Alice in Wonderland, Roger Rabbit, Indiana Jones, or Guardians?</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <p><span class="q">Roughly what are the kids' heights?</span><br>3yo under 32", 5yo around 40", 7yo around 46"? This affects Rider Switch and what they can ride.</p>
+      </li>
+    </ul>
+
+    <hr>
+    <p class="footnote">Heights and wait times are estimates from your planning guide — confirm in the Disneyland app on the day. Plans and prices can change.</p>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.plan-card'));
+    var note = document.getElementById('pickNote');
+    var text = document.getElementById('pickText');
+    var labels = {
+      early: 'Option 1 — Early Start. 8:00 AM rope drop, Single Pass only. Budget-friendly and simple.',
+      relaxed: 'Option 3 — Relaxed Morning. 9:30 AM arrival, Multi Pass + Single Pass. Slower start, more line-skipping.'
+    };
+
+    function pick(plan) {
+      cards.forEach(function (card) {
+        var on = card.getAttribute('data-plan') === plan;
+        card.setAttribute('data-picked', on ? 'true' : 'false');
+        var btn = card.querySelector('[data-pick]');
+        if (btn) {
+          btn.textContent = on ? 'Selected' : 'Choose ' + (card.getAttribute('data-plan') === 'early' ? 'Option 1' : 'Option 3');
+          btn.classList.toggle('artifact-btn--primary', on);
+        }
+      });
+      text.textContent = labels[plan];
+      note.hidden = false;
+    }
+
+    cards.forEach(function (card) {
+      var btn = card.querySelector('[data-pick]');
+      if (btn) btn.addEventListener('click', function () { pick(card.getAttribute('data-plan')); });
+    });
+  })();
+</script>
+</body>
+</html>
