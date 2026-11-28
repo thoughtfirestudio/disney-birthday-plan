@@ -1206,6 +1206,61 @@ tbody tr:hover {
   .checklist p { margin: 0; font-size: var(--artifact-text-sm); line-height: var(--artifact-leading-relaxed); }
   .checklist .q { font-weight: var(--artifact-weight-semibold); }
   .footnote { color: var(--artifact-color-text-muted); font-size: var(--artifact-text-xs); }
+  .ride-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--artifact-gap-section);
+    margin-block: var(--artifact-space-8) var(--artifact-space-24);
+  }
+  .ride-col {
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    border-radius: var(--artifact-radius-lg);
+    background: var(--artifact-color-surface);
+    padding: var(--artifact-panel-padding);
+  }
+  .ride-col h3 { margin: 0 0 var(--artifact-space-4); font-size: var(--artifact-text-lg); }
+  .ride-col .ride-sub {
+    margin: 0 0 var(--artifact-space-16);
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-sm);
+  }
+  .ride-list {
+    list-style: none;
+    counter-reset: ride;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--artifact-space-12);
+  }
+  .ride-list li {
+    counter-increment: ride;
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: var(--artifact-space-12);
+    align-items: start;
+  }
+  .ride-list li::before {
+    content: counter(ride);
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: var(--artifact-radius-pill);
+    background: var(--artifact-color-control);
+    border: var(--artifact-border-width) solid var(--artifact-color-divider);
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-xs);
+    font-weight: var(--artifact-weight-semibold);
+  }
+  .ride-list .ride { font-weight: var(--artifact-weight-medium); line-height: var(--artifact-leading-snug); }
+  .ride-list .meta { display: block; color: var(--artifact-color-text-muted); font-size: var(--artifact-text-xs); }
+  .ride-note {
+    max-width: var(--artifact-measure);
+    margin: 0 auto var(--artifact-space-8);
+    color: var(--artifact-color-text-muted);
+    font-size: var(--artifact-text-xs);
+    text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -1261,6 +1316,39 @@ tbody tr:hover {
       </div>
     </section>
   </div>
+
+  <section class="ride-grid">
+    <div class="ride-col">
+      <h3>Option 1 — Early Start · ride order</h3>
+      <p class="ride-sub">Rope drop 8:00 AM · Single Pass for RSR</p>
+      <ol class="ride-list">
+        <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · walk-on at rope drop</span></span></li>
+        <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland</span></span></li>
+        <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown</span></span></li>
+        <li><span><span class="ride">Roger Rabbit's Car Toon Spin</span><span class="meta">Toontown</span></span></li>
+        <li><span><span class="ride">Indiana Jones Adventure</span><span class="meta">Adventureland</span></span></li>
+        <li><span><span class="ride">Pirates of the Caribbean</span><span class="meta">New Orleans Square</span></span></li>
+        <li><span><span class="ride">Radiator Springs Racers</span><span class="meta">DCA · hop when your Single Pass window opens (40"+)</span></span></li>
+        <li><span><span class="ride">Guardians of the Galaxy — Mission: BREAKOUT!</span><span class="meta">DCA</span></span></li>
+      </ol>
+    </div>
+
+    <div class="ride-col">
+      <h3>Option 3 — Relaxed Morning · ride order</h3>
+      <p class="ride-sub">Arrive 9:30 AM · Single Pass only</p>
+      <ol class="ride-list">
+        <li><span><span class="ride">Mickey &amp; Minnie's Runaway Railway</span><span class="meta">Toontown · first stop</span></span></li>
+        <li><span><span class="ride">Roger Rabbit's Car Toon Spin</span><span class="meta">Toontown</span></span></li>
+        <li><span><span class="ride">Storybook Land Canal Boats</span><span class="meta">Fantasyland · expect 25–35 min</span></span></li>
+        <li><span><span class="ride">Alice in Wonderland</span><span class="meta">Fantasyland</span></span></li>
+        <li><span><span class="ride">Pirates of the Caribbean</span><span class="meta">New Orleans Square</span></span></li>
+        <li><span><span class="ride">Indiana Jones Adventure</span><span class="meta">Adventureland</span></span></li>
+        <li><span><span class="ride">Radiator Springs Racers</span><span class="meta">DCA · hop when your Single Pass window opens (40"+)</span></span></li>
+        <li><span><span class="ride">Guardians of the Galaxy — Mission: BREAKOUT!</span><span class="meta">DCA</span></span></li>
+      </ol>
+    </div>
+  </section>
+  <p class="ride-note">Suggested order — a morning in Disneyland, then a hop to Disney California Adventure for Radiator Springs Racers and Guardians. The Single Pass return window and live waits set the exact timing; drop any bonus ride you skip.</p>
 
   <main class="artifact-prose">
     <div class="pick-note" id="pickNote" hidden>
